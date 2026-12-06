@@ -1,48 +1,53 @@
 .groups {
   min-width: 0;
   display: grid;
-  gap: 1.75rem;
+  gap: 2.25rem;
+}
+
+.group:not(:first-child) {
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
 }
 
 .year {
-  margin-bottom: 0.5rem;
-  color: var(--neutral-500);
-  font-size: 0.875rem;
-  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.1em;
 }
 
 .entry {
   position: relative;
-  padding-inline-start: 1.5rem;
+  padding-inline-start: 1.35rem;
 }
 
-/* Connect the awards within each year. */
 .entry:not(:last-child)::before {
   content: '';
   position: absolute;
-  inset-inline-start: 0.3125rem;
-  top: 1.2rem;
+  inset-inline-start: 0.25rem;
+  top: 1.15rem;
   height: 100%;
-  border-inline-start: 1px solid var(--neutral-300);
+  border-inline-start: 1px solid var(--rule);
 }
 
 .entry::after {
   content: '';
   position: absolute;
   inset-inline-start: 0;
-  top: 0.9rem;
-  width: 0.6875rem;
-  height: 0.6875rem;
-  border: 1.5px solid var(--accent-dark);
+  top: 0.85rem;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border: 1.5px solid var(--accent);
   border-radius: 50%;
   background: var(--background);
 }
 
 .row {
-  padding: 0.5rem 0.25rem;
-  min-height: 2.75rem;
-  line-height: 1.5;
+  padding: 0.42rem 0.15rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
   overflow-wrap: anywhere;
 }

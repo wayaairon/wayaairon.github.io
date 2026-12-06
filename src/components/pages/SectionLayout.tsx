@@ -10,19 +10,24 @@ interface SectionLayoutProps {
 }
 
 export default function SectionLayout({ config, embedded, controls, children }: SectionLayoutProps) {
-  const columns = config.type === 'publication' ? 'lg:grid-cols-[15rem_minmax(0,1fr)]' : 'lg:grid-cols-[12rem_minmax(0,1fr)]';
   return (
-    <div className={`grid items-start gap-y-6 border-t border-neutral-300 pt-6 lg:gap-x-10 ${columns}`}>
-      <header>
-        <h1 className={`font-serif font-bold text-primary ${embedded ? 'text-2xl' : 'text-4xl'}`}>{config.title}</h1>
+    <div className="grid items-start gap-y-8 border-t border-rule pt-8 lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-x-16">
+      <header className="lg:sticky lg:top-24">
+        <h1
+          className={`font-serif font-normal tracking-[-0.02em] text-primary ${
+            embedded ? 'text-[1.45rem]' : 'text-[2rem] leading-[1.15]'
+          }`}
+        >
+          {config.title}
+        </h1>
         {config.description && (
-          <div className="mt-2 text-sm leading-relaxed text-neutral-600">
+          <div className="mt-2.5 text-[13.5px] leading-relaxed text-muted">
             <ReactMarkdown>{config.description}</ReactMarkdown>
           </div>
         )}
         {controls}
       </header>
-      {children}
+      <div className="min-w-0">{children}</div>
     </div>
   );
 }

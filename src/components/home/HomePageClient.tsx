@@ -11,7 +11,7 @@ import type { SiteConfig } from '@/lib/config';
 import { Publication } from '@/types/publication';
 import { CardPageConfig, PublicationPageConfig, TextPageConfig } from '@/types/page';
 import { useLocaleStore } from '@/lib/stores/localeStore';
-import { Briefcase, Building2, GraduationCap, Newspaper, type LucideIcon } from 'lucide-react';
+import { Building2 } from 'lucide-react';
 import Image from 'next/image';
 import ReactMarkdown from 'react-markdown';
 import type { CardItem } from '@/types/page';
@@ -51,11 +51,10 @@ interface HomePageClientProps {
   defaultLocale: string;
 }
 
-const sectionIcons: Record<string, LucideIcon> = {
-  internships: Briefcase,
-  mentorship: GraduationCap,
-  news: Newspaper,
-};
+function formatEditorialDate(value?: string) {
+  if (!value) return '';
+  return value.replace(/\s*[–-]\s*/g, ' – ');
+}
 
 export default function HomePageClient({ dataByLocale, defaultLocale }: HomePageClientProps) {
   const locale = useLocaleStore((state) => state.locale);
@@ -67,9 +66,9 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 bg-background min-h-screen">
-      <div className="grid grid-cols-1 gap-9 lg:grid-cols-3 lg:gap-12">
-        <div className="lg:col-span-1">
+    <div className="max-w-5xl mx-auto px-6 sm:px-8 pt-10 pb-20 lg:pt-14 lg:pb-28 bg-background min-h-screen">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-16">
+        <div>
           <Profile
             author={data.author}
             social={data.social}
@@ -78,62 +77,83 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
           />
         </div>
 
-        <div className="lg:col-span-2 space-y-8">
+        <div className="min-w-0 space-y-12 lg:space-y-14">
           {data.pagesToShow.map((page) => (
-            <section key={page.id} id={page.id} className="scroll-mt-24 space-y-8">
-              {page.type === 'about' && page.sections.map((section: SectionConfig) => {
-                const Icon = sectionIcons[section.id];
+            <div key={page.id} id={page.id} className="scroll-mt-24 space-y-12 lg:space-y-14">
+              {page.type === 'about' && page.sections.map((section: SectionConfig, sectionIndex: number) => {
+                const isFirstSection = sectionIndex === 0;
                 switch (section.type) {
                   case 'cards':
                     return (
-                      <section key={section.id} aria-labelledby={`${section.id}-heading`}>
-                        <h2 id={`${section.id}-heading`} className="mb-4 flex items-center gap-2.5 font-serif text-2xl font-bold text-primary">
-                          {Icon && <Icon aria-hidden="true" className="size-5 shrink-0 text-accent" strokeWidth={1.75} />}
+                      <section
+                        key={section.id}
+                        aria-labelledby={`${section.id}-heading`}
+                        className={isFirstSection ? '' : 'border-t border-rule pt-8'}
+                      >
+                        <h2
+                          id={`${section.id}-heading`}
+                          className="mb-6 font-serif text-[1.45rem] font-normal tracking-[-0.015em] text-primary"
+                        >
                           {section.title}
                         </h2>
-                        <div className="space-y-4">
+                        <div className="divide-y divide-rule/75">
                           {(section.cards || []).map((card, index) => (
                             <article
                               key={`${card.title}-${index}`}
-                              className="card-bg rounded-xl border border-home-card-border p-5 shadow-sm sm:p-6"
+                              className="py-5 first:pt-0 last:pb-0"
                             >
                               <div className="flex items-start gap-4">
                                 {card.image ? (
-                                  <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-white p-2 sm:w-24">
+                                  <div className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-white p-1.5 ring-1 ring-black/[0.07] dark:bg-[#F3F1EC] dark:ring-white/10">
                                     <Image
                                       src={card.image}
                                       alt={`${card.title} logo`}
-                                      width={192}
-                                      height={192}
+                                      width={88}
+                                      height={88}
                                       className="h-full w-full object-contain"
                                     />
                                   </div>
                                 ) : (
-                                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent" aria-hidden="true">
-                                    <Building2 size={22} strokeWidth={1.7} />
+                                  <div
+                                    className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-surface text-muted ring-1 ring-rule"
+                                    aria-hidden="true"
+                                  >
+                                    <Building2 size={18} strokeWidth={1.6} />
                                   </div>
                                 )}
                                 <div className="min-w-0 flex-1">
-                                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                                    <h3 className="text-lg font-semibold text-primary">{card.title}</h3>
+                                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-x-4 gap-y-0.5">
+                                    <h3 className="text-[15.5px] font-medium leading-snug text-primary">
+                                      {card.title}
+                                    </h3>
                                     {card.date && (
-                                      <span className="shrink-0 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 py-1 text-xs font-medium tabular-nums text-neutral-500">
-                                        {card.date}
+                                      <span className="shrink-0 font-mono text-[12px] tabular-nums text-muted">
+                                        {formatEditorialDate(card.date)}
                                       </span>
                                     )}
                                   </div>
                                   {card.subtitle && (
-                                    <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-500">
+                                    <p className="mt-1 text-[14px] leading-relaxed text-body">
                                       {card.subtitle}
                                     </p>
                                   )}
                                   {card.content && (
-                                    <div className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-500">
-                                      <ReactMarkdown components={{
-                                        a: ({ children, ...props }) => (
-                                          <a {...props} target="_blank" rel="noopener noreferrer" className="font-medium text-accent underline-offset-4 hover:text-accent-hover hover:underline">{children}</a>
-                                        ),
-                                      }}>
+                                    <div className="mt-1 text-[13.5px] leading-relaxed text-muted">
+                                      <ReactMarkdown
+                                        components={{
+                                          p: ({ children }) => <p className="m-0">{children}</p>,
+                                          a: ({ children, ...props }) => (
+                                            <a
+                                              {...props}
+                                              target="_blank"
+                                              rel="noopener noreferrer"
+                                              className="editorial-link"
+                                            >
+                                              {children}
+                                            </a>
+                                          ),
+                                        }}
+                                      >
                                         {card.content}
                                       </ReactMarkdown>
                                     </div>
@@ -151,6 +171,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                         key={section.id}
                         content={section.content || ''}
                         title={section.title}
+                        bordered={!isFirstSection}
                       />
                     );
                   case 'publications':
@@ -160,6 +181,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                         publications={section.publications || []}
                         title={section.title}
                         enableOnePageMode={data.enableOnePageMode}
+                        bordered={!isFirstSection}
                       />
                     );
                   case 'list':
@@ -167,10 +189,10 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                       <News
                         key={section.id}
                         items={section.items || []}
-                        icon={Icon}
                         title={section.title}
                         description={section.description}
                         dateColumn={section.date_column}
+                        bordered={!isFirstSection}
                       />
                     );
                   default:
@@ -197,7 +219,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                   embedded={true}
                 />
               )}
-            </section>
+            </div>
           ))}
         </div>
       </div>

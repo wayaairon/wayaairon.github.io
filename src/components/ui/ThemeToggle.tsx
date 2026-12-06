@@ -15,11 +15,9 @@ interface ThemeOption {
 }
 
 const themeButtonClass = cn(
-  'flex items-center justify-center w-10 h-10 rounded-lg',
-  'border border-neutral-200 bg-background hover:bg-neutral-50',
-  'dark:border-[rgba(148,163,184,0.24)] dark:bg-neutral-800 dark:hover:bg-neutral-200',
-  'transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50',
-  'text-neutral-600 hover:text-primary dark:hover:text-white'
+  'flex items-center justify-center w-8 h-8 rounded-md',
+  'text-muted hover:text-primary hover:bg-surface',
+  'transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 cursor-pointer'
 );
 
 function useThemeOptions(): ThemeOption[] {
@@ -29,17 +27,17 @@ function useThemeOptions(): ThemeOption[] {
     {
       value: 'system',
       label: messages.theme.system,
-      icon: <ComputerDesktopIcon className="h-4 w-4" />,
+      icon: <ComputerDesktopIcon className="h-[15px] w-[15px]" />,
     },
     {
       value: 'light',
       label: messages.theme.light,
-      icon: <SunIcon className="h-4 w-4" />,
+      icon: <SunIcon className="h-[15px] w-[15px]" />,
     },
     {
       value: 'dark',
       label: messages.theme.dark,
-      icon: <MoonIcon className="h-4 w-4" />,
+      icon: <MoonIcon className="h-[15px] w-[15px]" />,
     },
   ];
 }
@@ -56,8 +54,8 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="flex items-center justify-center w-10 h-10 rounded-lg border border-neutral-200 dark:border-[rgba(148,163,184,0.24)] bg-background dark:bg-neutral-800">
-        <div className="w-4 h-4 rounded-full bg-neutral-300 animate-pulse" />
+      <div className="flex items-center justify-center w-8 h-8 rounded-md">
+        <div className="w-3.5 h-3.5 rounded-full bg-neutral-200 animate-pulse" />
       </div>
     );
   }
@@ -66,9 +64,7 @@ export function ThemeToggle() {
 
   return (
     <div className="relative">
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
+      <button
         type="button"
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => {
@@ -78,23 +74,24 @@ export function ThemeToggle() {
           setTheme(next);
         }}
         className={themeButtonClass}
+        aria-label={`${messages.theme.currentTheme}: ${currentTheme.label}`}
         title={`${messages.theme.currentTheme}: ${currentTheme.label}. ${messages.theme.cycleTheme}.`}
       >
         <motion.div
           key={theme}
-          initial={{ rotate: -180, opacity: 0 }}
-          animate={{ rotate: 0, opacity: 1 }}
-          transition={{ duration: 0.3 }}
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.18 }}
         >
           {theme === 'system' ? (
-            <ComputerDesktopIcon className="h-4 w-4" />
+            <ComputerDesktopIcon className="h-[15px] w-[15px]" />
           ) : theme === 'dark' ? (
-            <MoonIcon className="h-4 w-4" />
+            <MoonIcon className="h-[15px] w-[15px]" />
           ) : (
-            <SunIcon className="h-4 w-4" />
+            <SunIcon className="h-[15px] w-[15px]" />
           )}
         </motion.div>
-      </motion.button>
+      </button>
     </div>
   );
 }
@@ -112,8 +109,8 @@ export function ThemeToggleDropdown() {
 
   if (!mounted) {
     return (
-      <div className="flex items-center justify-center w-10 h-10 rounded-lg border border-neutral-200 dark:border-[rgba(148,163,184,0.24)] bg-background dark:bg-neutral-800">
-        <div className="w-4 h-4 rounded-full bg-neutral-300 animate-pulse" />
+      <div className="flex items-center justify-center w-8 h-8 rounded-md">
+        <div className="w-3.5 h-3.5 rounded-full bg-neutral-200 animate-pulse" />
       </div>
     );
   }
@@ -122,58 +119,42 @@ export function ThemeToggleDropdown() {
 
   return (
     <div className="relative">
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
+      <button
         type="button"
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => setIsOpen(!isOpen)}
         className={themeButtonClass}
         title={`${messages.theme.currentTheme}: ${currentTheme.label}`}
       >
-        <motion.div
-          key={theme}
-          initial={{ rotate: -180, opacity: 0 }}
-          animate={{ rotate: 0, opacity: 1 }}
-          transition={{ duration: 0.3 }}
-        >
-          {currentTheme.icon}
-        </motion.div>
-      </motion.button>
+        {currentTheme.icon}
+      </button>
 
       {isOpen && (
         <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: -10 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: -10 }}
-          className={cn(
-            'absolute right-0 mt-2 w-32 rounded-lg shadow-lg border',
-            'bg-background border-neutral-200 dark:border-[rgba(148,163,184,0.24)]',
-            'dark:bg-neutral-800 z-50'
-          )}
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          className="card-bg absolute right-0 mt-2 w-32 rounded-md border border-rule shadow-md z-50 py-1"
         >
-          <div className="py-1">
-            {themes.map((themeOption) => (
-              <button
-                key={themeOption.value}
-                onClick={() => {
-                  setTheme(themeOption.value);
-                  setIsOpen(false);
-                }}
-                className={cn(
-                  'flex items-center w-full px-3 py-2 text-sm',
-                  'hover:bg-neutral-50 dark:hover:bg-neutral-200',
-                  'transition-colors duration-200',
-                  theme === themeOption.value
-                    ? 'text-accent bg-accent/10'
-                    : 'text-neutral-700 dark:text-neutral-600'
-                )}
-              >
-                <span className="mr-2">{themeOption.icon}</span>
-                {themeOption.label}
-              </button>
-            ))}
-          </div>
+          {themes.map((themeOption) => (
+            <button
+              key={themeOption.value}
+              onClick={() => {
+                setTheme(themeOption.value);
+                setIsOpen(false);
+              }}
+              className={cn(
+                'flex items-center w-full px-3 py-1.5 text-[13px] transition-colors',
+                'hover:bg-surface',
+                theme === themeOption.value
+                  ? 'text-primary font-medium'
+                  : 'text-muted'
+              )}
+            >
+              <span className="mr-2">{themeOption.icon}</span>
+              {themeOption.label}
+            </button>
+          ))}
         </motion.div>
       )}
 

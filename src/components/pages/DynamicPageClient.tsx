@@ -30,10 +30,8 @@ export default function DynamicPageClient({ dataByLocale, defaultLocale }: Dynam
     return null;
   }
 
-  const wideLayout = pageData.type === 'publication' || (pageData.type === 'card' && Boolean(pageData.config.layout));
-
   return (
-    <div className={`mx-auto px-4 sm:px-6 lg:px-8 py-12 ${wideLayout ? 'max-w-6xl' : 'max-w-4xl'}`}>
+    <div className="max-w-5xl mx-auto px-6 sm:px-8 pt-10 pb-20 lg:pt-14 lg:pb-28">
       {pageData.type === 'publication' && (
         <PublicationsList config={pageData.config} publications={pageData.publications} />
       )}

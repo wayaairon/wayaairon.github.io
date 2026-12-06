@@ -15,14 +15,19 @@ export default function AwardsList({ config, embedded }: { config: CardPageConfi
     <SectionLayout config={config} embedded={embedded}>
       <div className={styles.groups}>
         {Array.from(awardsByYear, ([year, awards]) => (
-          <section key={year} aria-label={`Awards in ${year}`}>
+          <section key={year} aria-label={`Awards in ${year}`} className={styles.group}>
             <h2 className={styles.year}>{year}</h2>
             <ol>
               {awards.map((item, index) => (
                 <li key={`${item.title}-${index}`} className={styles.entry}>
                   <div className={styles.row}>
-                    <strong className="font-semibold text-primary">{item.title}</strong>
-                    {item.subtitle && <span className="block text-sm text-neutral-600 sm:inline sm:text-base"><span className="hidden sm:inline">, </span>{item.subtitle}</span>}
+                    <span className="font-medium text-primary">{item.title}</span>
+                    {item.subtitle && (
+                      <span className="block text-[13.5px] text-muted sm:inline sm:text-[14.5px]">
+                        <span className="hidden sm:inline"> — </span>
+                        {item.subtitle}
+                      </span>
+                    )}
                   </div>
                 </li>
               ))}

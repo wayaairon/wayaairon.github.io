@@ -59,8 +59,6 @@ export default function Navigation({
   const [indicatorStyle, setIndicatorStyle] = useState<{
     left: number;
     width: number;
-    top: number;
-    height: number;
   } | null>(null);
   const resolvedLocale = i18n.enabled ? locale : i18n.defaultLocale;
 
@@ -74,8 +72,7 @@ export default function Navigation({
 
   useEffect(() => {
     const handleScroll = () => {
-      const isScrolled = window.scrollY > 20;
-      setScrolled(isScrolled);
+      setScrolled(window.scrollY > 12);
     };
 
     handleScroll();
@@ -110,13 +107,11 @@ export default function Navigation({
         }
       };
 
-      const observerOptions = {
+      const observer = new IntersectionObserver(observerCallback, {
         root: null,
         rootMargin: '-20% 0px -60% 0px',
         threshold: 0,
-      };
-
-      const observer = new IntersectionObserver(observerCallback, observerOptions);
+      });
 
       effectiveItems.forEach((item) => {
         if (item.type === 'page') {
@@ -162,8 +157,6 @@ export default function Navigation({
     setIndicatorStyle({
       left: el.offsetLeft,
       width: el.offsetWidth,
-      top: el.offsetTop,
-      height: el.offsetHeight,
     });
   }, [indicatorHref]);
 
@@ -176,107 +169,102 @@ export default function Navigation({
     return () => window.removeEventListener('resize', measureIndicator);
   }, [measureIndicator]);
 
+  const isHomePage = pathname === '/';
+
   return (
     <Disclosure as="nav" className="fixed top-0 left-0 right-0 z-50">
       {({ open }) => (
         <>
           <div
             className={cn(
-              'border-b bg-background/92 backdrop-blur-md transition-[border-color,box-shadow] duration-200',
-              scrolled || open ? 'border-neutral-200/60 shadow-sm' : 'border-transparent'
+              'border-b bg-background/88 backdrop-blur-md transition-colors duration-200',
+              scrolled || open ? 'border-rule' : 'border-transparent'
             )}
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex justify-between items-center h-16 lg:h-20">
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="flex-shrink-0"
+            <div className="max-w-5xl mx-auto px-6 sm:px-8">
+              <div className="flex justify-between items-center h-16">
+                <Link
+                  href="/"
+                  className={cn(
+                    'font-serif text-[17px] font-normal tracking-[-0.015em] transition-colors duration-200 hover:text-accent',
+                    isHomePage && !scrolled ? 'text-muted hover:text-primary' : 'text-primary'
+                  )}
                 >
-                  <Link
-                    href="/"
-                    className="text-xl lg:text-2xl font-serif font-semibold text-primary hover:text-accent-hover transition-colors duration-200"
+                  {effectiveSiteTitle}
+                </Link>
+
+                <div className="hidden lg:flex items-center gap-6">
+                  <div
+                    ref={navContainerRef}
+                    className="relative flex items-center gap-6"
+                    onMouseLeave={() => setHoveredHref(null)}
                   >
-                    {effectiveSiteTitle}
-                  </Link>
-                </motion.div>
+                    {indicatorStyle && (
+                      <motion.div
+                        className={cn(
+                          'absolute -bottom-[1px] h-[1.5px] pointer-events-none',
+                          hoveredHref && hoveredHref !== activeHref
+                            ? 'bg-neutral-400'
+                            : 'bg-primary'
+                        )}
+                        initial={false}
+                        animate={{
+                          left: indicatorStyle.left,
+                          width: indicatorStyle.width,
+                        }}
+                        transition={{
+                          type: 'spring',
+                          stiffness: 420,
+                          damping: 34,
+                        }}
+                      />
+                    )}
+                    {effectiveItems.map((item) => {
+                      const isActive = isDesktopItemActive(item);
+                      const href = getDesktopItemHref(item);
 
-                <div className="hidden lg:block">
-                  <div className="ml-10 flex items-center space-x-3">
-                    <div
-                      ref={navContainerRef}
-                      className="relative flex items-baseline space-x-1"
-                      onMouseLeave={() => setHoveredHref(null)}
-                    >
-                      {indicatorStyle && (
-                        <motion.div
+                      return (
+                        <Link
+                          key={item.target}
+                          href={href}
+                          data-nav-href={href}
+                          aria-current={isActive ? (enableOnePageMode ? 'location' : 'page') : undefined}
+                          prefetch={true}
+                          onClick={() => enableOnePageMode && setActiveHash(`#${item.target}`)}
+                          onMouseEnter={() => setHoveredHref(href)}
                           className={cn(
-                            'absolute rounded-lg pointer-events-none',
-                            hoveredHref && hoveredHref !== activeHref
-                              ? 'bg-accent/[0.07]'
-                              : 'bg-accent/10'
+                            'relative py-1.5 text-[13.5px] tracking-[0.01em] transition-colors duration-150',
+                            isActive
+                              ? 'text-primary font-medium'
+                              : hoveredHref === href
+                                ? 'text-primary'
+                                : 'text-muted'
                           )}
-                          initial={false}
-                          animate={{
-                            left: indicatorStyle.left,
-                            width: indicatorStyle.width,
-                            top: indicatorStyle.top,
-                            height: indicatorStyle.height,
-                          }}
-                          transition={{
-                            type: 'spring',
-                            stiffness: 400,
-                            damping: 28,
-                          }}
-                        />
-                      )}
-                      {effectiveItems.map((item) => {
-                        const isActive = isDesktopItemActive(item);
-                        const href = getDesktopItemHref(item);
+                        >
+                          {item.title}
+                        </Link>
+                      );
+                    })}
+                  </div>
 
-                        return (
-                          <Link
-                            key={item.target}
-                            href={href}
-                            data-nav-href={href}
-                            aria-current={isActive ? (enableOnePageMode ? 'location' : 'page') : undefined}
-                            prefetch={true}
-                            onClick={() => enableOnePageMode && setActiveHash(`#${item.target}`)}
-                            onMouseEnter={() => setHoveredHref(href)}
-                            className={cn(
-                              'relative px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150',
-                              isActive
-                                ? cn('text-primary', !indicatorStyle && 'bg-accent/10')
-                                : hoveredHref === href
-                                  ? 'text-primary'
-                                  : 'text-neutral-600'
-                            )}
-                          >
-                            {item.title}
-                          </Link>
-                        );
-                      })}
-                    </div>
+                  <div className="h-3.5 w-px bg-rule" aria-hidden="true" />
+
+                  <div className="flex items-center gap-1.5">
                     <LanguageToggle i18n={i18n} />
                     <ThemeToggle />
                   </div>
                 </div>
 
-                <div className="lg:hidden flex items-center space-x-2">
+                <div className="lg:hidden flex items-center gap-1.5">
                   <LanguageToggle i18n={i18n} />
                   <ThemeToggle />
-                  <Disclosure.Button className="inline-flex items-center justify-center p-2 rounded-md text-neutral-600 hover:text-primary hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-accent transition-colors duration-200">
+                  <Disclosure.Button className="inline-flex items-center justify-center p-1.5 rounded-md text-muted hover:text-primary hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 transition-colors duration-150">
                     <span className="sr-only">{open ? messages.navigation.closeMainMenu : messages.navigation.openMainMenu}</span>
-                    <motion.div
-                      animate={{ rotate: open ? 180 : 0 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      {open ? (
-                        <XMarkIcon className="block h-6 w-6" aria-hidden="true" />
-                      ) : (
-                        <Bars3Icon className="block h-6 w-6" aria-hidden="true" />
-                      )}
-                    </motion.div>
+                    {open ? (
+                      <XMarkIcon className="block h-5 w-5" aria-hidden="true" />
+                    ) : (
+                      <Bars3Icon className="block h-5 w-5" aria-hidden="true" />
+                    )}
                   </Disclosure.Button>
                 </div>
               </div>
@@ -291,11 +279,11 @@ export default function Navigation({
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="lg:hidden bg-background/95 backdrop-blur-xl border-b border-neutral-200/50 shadow-lg"
+                  transition={{ duration: 0.22 }}
+                  className="lg:hidden bg-background/95 backdrop-blur-xl border-b border-rule overflow-hidden"
                 >
-                  <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                    {effectiveItems.map((item, index) => {
+                  <div className="max-w-5xl mx-auto px-6 sm:px-8 py-3 space-y-1">
+                    {effectiveItems.map((item) => {
                       const isActive = enableOnePageMode
                         ? (item.href === '/' ? pathname === '/' && !activeHash : activeHash === `#${item.target}`)
                         : (item.href === '/'
@@ -307,28 +295,22 @@ export default function Navigation({
                         : item.href;
 
                       return (
-                        <motion.div
+                        <Disclosure.Button
                           key={item.target}
-                          initial={{ opacity: 0, x: -20 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: index * 0.1 }}
+                          as={Link}
+                          href={href}
+                          aria-current={isActive ? (enableOnePageMode ? 'location' : 'page') : undefined}
+                          prefetch={true}
+                          onClick={() => enableOnePageMode && setActiveHash(item.href === '/' ? '' : `#${item.target}`)}
+                          className={cn(
+                            'block py-2 text-[15px] transition-colors duration-150',
+                            isActive
+                              ? 'text-primary font-medium'
+                              : 'text-muted hover:text-primary'
+                          )}
                         >
-                          <Disclosure.Button
-                            as={Link}
-                            href={href}
-                            aria-current={isActive ? (enableOnePageMode ? 'location' : 'page') : undefined}
-                            prefetch={true}
-                            onClick={() => enableOnePageMode && setActiveHash(item.href === '/' ? '' : `#${item.target}`)}
-                            className={cn(
-                              'block px-3 py-2 rounded-md text-base font-medium transition-all duration-200',
-                              isActive
-                                ? 'text-primary bg-accent/10 border-l-4 border-accent'
-                                : 'text-neutral-600 hover:text-primary hover:bg-neutral-50'
-                            )}
-                          >
-                            {item.title}
-                          </Disclosure.Button>
-                        </motion.div>
+                          {item.title}
+                        </Disclosure.Button>
                       );
                     })}
                   </div>
