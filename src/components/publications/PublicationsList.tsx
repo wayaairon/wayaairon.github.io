@@ -1,9 +1,12 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import { Label, Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import {
+    CheckIcon,
+    ChevronDownIcon,
     MagnifyingGlassIcon,
     FunnelIcon,
     BookOpenIcon,
@@ -23,6 +26,43 @@ interface PublicationsListProps {
 }
 
 const resourceClass = 'inline-flex items-center rounded border border-neutral-300 px-2 py-1 text-xs font-medium text-primary hover:bg-neutral-100 aria-expanded:bg-neutral-100';
+
+interface PublicationFilterProps<T extends string | number> {
+    label: string;
+    value: T;
+    options: { value: T; label: string }[];
+    onChange: (value: T) => void;
+}
+
+function PublicationFilter<T extends string | number>({ label, value, options, onChange }: PublicationFilterProps<T>) {
+    const currentLabel = options.find(option => option.value === value)?.label ?? String(value);
+
+    return (
+        <Listbox as="div" className="min-w-0" value={value} onChange={onChange}>
+            <Label className="block">{label}</Label>
+            <ListboxButton className="mt-1 flex h-10 w-full min-w-0 items-center justify-between gap-2 rounded-md border border-neutral-300 bg-background px-2.5 text-left text-base text-primary focus-visible:outline-accent sm:text-sm">
+                <span className="truncate">{currentLabel}</span>
+                <ChevronDownIcon aria-hidden="true" className="size-4 shrink-0 text-neutral-600" />
+            </ListboxButton>
+            <ListboxOptions
+                anchor={{ to: 'bottom start', gap: '0.25rem', padding: '1rem' }}
+                modal={false}
+                className="card-bg z-40 max-h-60 w-[var(--button-width)] overflow-y-auto rounded-lg border border-home-card-border p-1 text-sm text-primary shadow-lg focus:outline-none"
+            >
+                {options.map(option => (
+                    <ListboxOption
+                        key={option.value}
+                        value={option.value}
+                        className="group flex min-h-9 cursor-pointer items-center justify-between gap-2 rounded-md px-2 py-1.5 data-focus:bg-neutral-100 data-selected:font-medium"
+                    >
+                        <span className="min-w-0 wrap-anywhere">{option.label}</span>
+                        <CheckIcon aria-hidden="true" className="invisible size-4 shrink-0 text-accent group-data-selected:visible" />
+                    </ListboxOption>
+                ))}
+            </ListboxOptions>
+        </Listbox>
+    );
+}
 
 function publicationVenue(pub: Publication) {
     const venue = pub.journal || pub.conference || '';
@@ -77,34 +117,37 @@ export default function PublicationsList({ config, publications, embedded = fals
                     placeholder={messages.publications.searchPlaceholder}
                     value={searchQuery}
                     onChange={event => setSearchQuery(event.target.value)}
-                    className="h-9 w-full rounded border border-neutral-300 bg-background pl-8 pr-2 text-sm text-primary focus-visible:outline-accent"
+                    className="h-9 w-full rounded border border-neutral-300 bg-background pl-8 pr-2 text-base text-primary focus-visible:outline-accent sm:text-sm"
                 />
             </div>
             <button
+                type="button"
                 aria-expanded={showFilters}
-                onClick={() => setShowFilters(!showFilters)}
+                onClick={() => setShowFilters(open => !open)}
                 className="flex items-center gap-1.5 py-1 text-sm text-neutral-600 hover:text-primary"
             >
                 <FunnelIcon className="size-4" />{messages.publications.filters}
             </button>
             {showFilters && (
-                <div className="grid gap-2 text-sm text-neutral-600">
-                    <label>
-                        {messages.publications.year}
-                        <select aria-label={messages.publications.year} className="mt-1 block w-full rounded border border-neutral-300 bg-background p-1 text-primary" value={selectedYear}
-                            onChange={event => setSelectedYear(event.target.value === 'all' ? 'all' : Number(event.target.value))}>
-                            <option value="all">{messages.common.all}</option>
-                            {years.map(year => <option key={year} value={year}>{year}</option>)}
-                        </select>
-                    </label>
-                    <label>
-                        {messages.publications.type}
-                        <select aria-label={messages.publications.type} className="mt-1 block w-full rounded border border-neutral-300 bg-background p-1 text-primary" value={selectedType}
-                            onChange={event => setSelectedType(event.target.value)}>
-                            <option value="all">{messages.common.all}</option>
-                            {types.map(type => <option key={type} value={type}>{type.replace('-', ' ')}</option>)}
-                        </select>
-                    </label>
+                <div className="grid grid-cols-2 gap-3 text-sm text-neutral-600 lg:grid-cols-1">
+                    <PublicationFilter<number | 'all'>
+                        label={messages.publications.year}
+                        value={selectedYear}
+                        onChange={setSelectedYear}
+                        options={[
+                            { value: 'all', label: messages.common.all },
+                            ...years.map(year => ({ value: year, label: String(year) })),
+                        ]}
+                    />
+                    <PublicationFilter
+                        label={messages.publications.type}
+                        value={selectedType}
+                        onChange={setSelectedType}
+                        options={[
+                            { value: 'all', label: messages.common.all },
+                            ...types.map(type => ({ value: type, label: type.replace('-', ' ') })),
+                        ]}
+                    />
                 </div>
             )}
         </div>
@@ -246,7 +289,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                         onClick={() => {
                                                             navigator.clipboard.writeText(pub.bibtex || '');
                                                         }}
-                                                        className="absolute top-2 right-2 p-1.5 rounded-md bg-white dark:bg-neutral-700 text-neutral-500 hover:text-accent shadow-sm border border-neutral-200 dark:border-neutral-600 transition-colors"
+                                                        className="absolute top-2 right-2 p-1.5 rounded-md bg-white dark:bg-neutral-200 text-neutral-600 hover:text-accent shadow-sm border border-neutral-200 dark:border-neutral-300 transition-colors"
                                                         title={messages.common.copyToClipboard}
                                                     >
                                                         <ClipboardDocumentIcon className="h-4 w-4" />

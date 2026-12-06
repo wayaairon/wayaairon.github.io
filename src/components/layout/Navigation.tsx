@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Disclosure } from '@headlessui/react';
+import { Disclosure, useClose } from '@headlessui/react';
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
@@ -21,6 +21,24 @@ interface NavigationProps {
   i18n: I18nRuntimeConfig;
   itemsByLocale?: Record<string, SiteConfig['navigation']>;
   siteTitleByLocale?: Record<string, string>;
+}
+
+function MobileMenuEscape() {
+  const close = useClose();
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !event.defaultPrevented) {
+        event.preventDefault();
+        close();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [close]);
+
+  return null;
 }
 
 export default function Navigation({
@@ -60,7 +78,8 @@ export default function Navigation({
       setScrolled(isScrolled);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -161,15 +180,10 @@ export default function Navigation({
     <Disclosure as="nav" className="fixed top-0 left-0 right-0 z-50">
       {({ open }) => (
         <>
-          <motion.div
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.6 }}
+          <div
             className={cn(
-              'transition-all duration-300 ease-out',
-              scrolled
-                ? 'bg-background/80 backdrop-blur-xl border-b border-neutral-200/50 shadow-lg'
-                : 'bg-transparent'
+              'border-b bg-background/92 backdrop-blur-md transition-[border-color,box-shadow] duration-200',
+              scrolled || open ? 'border-neutral-200/60 shadow-sm' : 'border-transparent'
             )}
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -181,7 +195,7 @@ export default function Navigation({
                 >
                   <Link
                     href="/"
-                    className="text-xl lg:text-2xl font-serif font-semibold text-primary hover:text-accent transition-colors duration-200"
+                    className="text-xl lg:text-2xl font-serif font-semibold text-primary hover:text-accent-hover transition-colors duration-200"
                   >
                     {effectiveSiteTitle}
                   </Link>
@@ -225,13 +239,14 @@ export default function Navigation({
                             key={item.target}
                             href={href}
                             data-nav-href={href}
+                            aria-current={isActive ? (enableOnePageMode ? 'location' : 'page') : undefined}
                             prefetch={true}
                             onClick={() => enableOnePageMode && setActiveHash(`#${item.target}`)}
                             onMouseEnter={() => setHoveredHref(href)}
                             className={cn(
                               'relative px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150',
                               isActive
-                                ? 'text-primary'
+                                ? cn('text-primary', !indicatorStyle && 'bg-accent/10')
                                 : hoveredHref === href
                                   ? 'text-primary'
                                   : 'text-neutral-600'
@@ -251,7 +266,7 @@ export default function Navigation({
                   <LanguageToggle i18n={i18n} />
                   <ThemeToggle />
                   <Disclosure.Button className="inline-flex items-center justify-center p-2 rounded-md text-neutral-600 hover:text-primary hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-accent transition-colors duration-200">
-                    <span className="sr-only">{messages.navigation.openMainMenu}</span>
+                    <span className="sr-only">{open ? messages.navigation.closeMainMenu : messages.navigation.openMainMenu}</span>
                     <motion.div
                       animate={{ rotate: open ? 180 : 0 }}
                       transition={{ duration: 0.2 }}
@@ -266,8 +281,9 @@ export default function Navigation({
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
+          {open && <MobileMenuEscape />}
           <AnimatePresence>
             {open && (
               <Disclosure.Panel static>
@@ -300,6 +316,7 @@ export default function Navigation({
                           <Disclosure.Button
                             as={Link}
                             href={href}
+                            aria-current={isActive ? (enableOnePageMode ? 'location' : 'page') : undefined}
                             prefetch={true}
                             onClick={() => enableOnePageMode && setActiveHash(item.href === '/' ? '' : `#${item.target}`)}
                             className={cn(

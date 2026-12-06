@@ -3,11 +3,14 @@
 import { motion } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
 import { useMessages } from '@/lib/i18n/useMessages';
+import DailyQuantLightbox from './DailyQuantLightbox';
 
 interface AboutProps {
     content: string;
     title?: string;
 }
+
+const inlineLinkClass = 'font-medium text-accent underline-offset-4 transition-colors hover:text-accent-hover hover:underline [&_strong]:text-inherit';
 
 export default function About({ content, title }: AboutProps) {
     const messages = useMessages();
@@ -30,20 +33,19 @@ export default function About({ content, title }: AboutProps) {
                         ul: ({ children }) => <ul className="list-disc list-inside mb-4 space-y-1 ml-4">{children}</ul>,
                         ol: ({ children }) => <ol className="list-decimal list-inside mb-4 space-y-1 ml-4">{children}</ol>,
                         li: ({ children }) => <li className="mb-1">{children}</li>,
-                        a: ({ ...props }) => (
-                            <a
-                                {...props}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-accent [&_strong]:text-inherit font-medium transition-all duration-200 rounded hover:bg-accent/10 hover:shadow-sm"
-                            />
+                        a: ({ href, title, children }) => href === '/dailyquant-xiaohongshu.jpg' ? (
+                            <DailyQuantLightbox className={inlineLinkClass}>{children}</DailyQuantLightbox>
+                        ) : (
+                            <a href={href} title={title} target="_blank" rel="noopener noreferrer" className={inlineLinkClass}>
+                                {children}
+                            </a>
                         ),
                         blockquote: ({ children }) => (
                             <blockquote className="border-l-4 border-accent/50 pl-4 italic my-4 text-neutral-600 dark:text-neutral-500">
                                 {children}
                             </blockquote>
                         ),
-                        strong: ({ children }) => <strong className="font-semibold text-primary">{children}</strong>,
+                        strong: ({ children }) => <strong className="font-medium text-primary">{children}</strong>,
                         em: ({ children }) => <em className="italic text-neutral-600 dark:text-neutral-500">{children}</em>,
                     }}
                 >

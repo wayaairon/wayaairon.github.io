@@ -1,10 +1,12 @@
 export interface LocaleMessages {
   common: {
     all: string;
+    close: string;
     copyToClipboard: string;
   };
   navigation: {
     openMainMenu: string;
+    closeMainMenu: string;
   };
   theme: {
     system: string;
@@ -16,10 +18,7 @@ export interface LocaleMessages {
   profile: {
     email: string;
     location: string;
-    workAddress: string;
-    click: string;
     googleMap: string;
-    send: string;
     sendEmail: string;
     researchInterests: string;
     like: string;
@@ -28,6 +27,7 @@ export interface LocaleMessages {
   };
   home: {
     about: string;
+    dailyQuantImage: string;
     news: string;
     selectedPublications: string;
     viewAll: string;
@@ -51,10 +51,12 @@ export interface LocaleMessages {
 const en: LocaleMessages = {
   common: {
     all: 'All',
+    close: 'Close',
     copyToClipboard: 'Copy to clipboard',
   },
   navigation: {
     openMainMenu: 'Open main menu',
+    closeMainMenu: 'Close main menu',
   },
   theme: {
     system: 'System',
@@ -66,10 +68,7 @@ const en: LocaleMessages = {
   profile: {
     email: 'Email',
     location: 'Location',
-    workAddress: 'Work Address',
-    click: 'Click',
     googleMap: 'Google Map',
-    send: 'Send',
     sendEmail: 'Send Email',
     researchInterests: 'Research Interests',
     like: 'Like',
@@ -78,6 +77,7 @@ const en: LocaleMessages = {
   },
   home: {
     about: 'About',
+    dailyQuantImage: 'DailyQuant profile card with a Xiaohongshu QR code',
     news: 'News',
     selectedPublications: 'Selected Publications',
     viewAll: 'View All',
@@ -101,10 +101,12 @@ const en: LocaleMessages = {
 const zh: LocaleMessages = {
   common: {
     all: '全部',
+    close: '关闭',
     copyToClipboard: '复制到剪贴板',
   },
   navigation: {
     openMainMenu: '打开主菜单',
+    closeMainMenu: '关闭主菜单',
   },
   theme: {
     system: '跟随系统',
@@ -116,10 +118,7 @@ const zh: LocaleMessages = {
   profile: {
     email: '邮箱',
     location: '地址',
-    workAddress: '办公地址',
-    click: '点击',
     googleMap: '谷歌地图',
-    send: '发送',
     sendEmail: '发送邮件',
     researchInterests: '研究兴趣',
     like: '点赞',
@@ -128,6 +127,7 @@ const zh: LocaleMessages = {
   },
   home: {
     about: '关于我',
+    dailyQuantImage: 'DailyQuant 小红书名片及二维码',
     news: '动态',
     selectedPublications: '精选论文',
     viewAll: '查看全部',

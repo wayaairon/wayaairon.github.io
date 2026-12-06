@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import type { LucideIcon } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { useMessages } from '@/lib/i18n/useMessages';
 
@@ -11,12 +12,13 @@ export interface NewsItem {
 
 interface NewsProps {
     items: NewsItem[];
+    icon?: LucideIcon;
     title?: string;
     description?: string;
     dateColumn?: 'month' | 'range';
 }
 
-export default function News({ items, title, description, dateColumn = 'month' }: NewsProps) {
+export default function News({ items, icon: Icon, title, description, dateColumn = 'month' }: NewsProps) {
     const messages = useMessages();
     const resolvedTitle = title || messages.home.news;
 
@@ -26,7 +28,10 @@ export default function News({ items, title, description, dateColumn = 'month' }
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5 }}
         >
-            <h2 className="text-2xl font-serif font-bold text-primary mb-4">{resolvedTitle}</h2>
+            <h2 className="mb-4 flex items-center gap-2.5 font-serif text-2xl font-bold text-primary">
+                {Icon && <Icon aria-hidden="true" className="size-5 shrink-0 text-accent" strokeWidth={1.75} />}
+                {resolvedTitle}
+            </h2>
             {description && <p className="mb-4 text-sm text-neutral-700">{description}</p>}
             <div className="space-y-3">
                 {items.map((item, index) => (
@@ -42,7 +47,7 @@ export default function News({ items, title, description, dateColumn = 'month' }
                                             {...props}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="text-accent font-medium hover:underline"
+                                            className="font-medium text-accent underline-offset-4 hover:text-accent-hover hover:underline"
                                         />
                                     ),
                                 }}

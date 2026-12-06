@@ -1,13 +1,5 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: "Georgia CDN";
-  src: url("https://jialeliu.com/fonts/georgiab.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
 /* Explicitly set dark mode to use class strategy */
 @variant dark (&:where(.dark, .dark *));
 
@@ -22,9 +14,11 @@
   --primary: #1e293b;
   --primary-light: #334155;
   --primary-dark: #0f172a;
-  --accent: #d4a562;
-  --accent-light: #e4b976;
-  --accent-dark: #b8914d;
+  --accent: #9a6b24;
+  --accent-light: #bd8f4c;
+  --accent-dark: #7c5318;
+  --accent-hover: var(--accent-dark);
+  --home-card-border: #e9e2d8;
   
   /* Neutral colors */
   --neutral-50: #f8fafc;
@@ -60,6 +54,8 @@
   --color-accent: var(--accent);
   --color-accent-light: var(--accent-light);
   --color-accent-dark: var(--accent-dark);
+  --color-accent-hover: var(--accent-hover);
+  --color-home-card-border: var(--home-card-border);
   
   /* Neutral palette */
   --color-neutral-50: var(--neutral-50);
@@ -86,7 +82,7 @@
   
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Georgia CDN', Georgia, serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
   --font-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
   
   /* Font sizes */
@@ -154,6 +150,8 @@ html[data-locale^="zh"] {
   --accent: #e4b976;
   --accent-light: #f0c674;
   --accent-dark: #d4a562;
+  --accent-hover: var(--accent-light);
+  --home-card-border: rgba(148, 163, 184, 0.24);
   
   /* Dark mode glass effect */
   --glass-bg: rgba(15, 23, 42, 0.8);

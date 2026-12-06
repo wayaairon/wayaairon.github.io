@@ -11,7 +11,7 @@ import type { SiteConfig } from '@/lib/config';
 import { Publication } from '@/types/publication';
 import { CardPageConfig, PublicationPageConfig, TextPageConfig } from '@/types/page';
 import { useLocaleStore } from '@/lib/stores/localeStore';
-import { Building2 } from 'lucide-react';
+import { Briefcase, Building2, GraduationCap, Newspaper, type LucideIcon } from 'lucide-react';
 import Image from 'next/image';
 import ReactMarkdown from 'react-markdown';
 import type { CardItem } from '@/types/page';
@@ -51,6 +51,12 @@ interface HomePageClientProps {
   defaultLocale: string;
 }
 
+const sectionIcons: Record<string, LucideIcon> = {
+  internships: Briefcase,
+  mentorship: GraduationCap,
+  news: Newspaper,
+};
+
 export default function HomePageClient({ dataByLocale, defaultLocale }: HomePageClientProps) {
   const locale = useLocaleStore((state) => state.locale);
   const fallback = dataByLocale[defaultLocale] || Object.values(dataByLocale)[0];
@@ -62,7 +68,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 bg-background min-h-screen">
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+      <div className="grid grid-cols-1 gap-9 lg:grid-cols-3 lg:gap-12">
         <div className="lg:col-span-1">
           <Profile
             author={data.author}
@@ -76,18 +82,20 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
           {data.pagesToShow.map((page) => (
             <section key={page.id} id={page.id} className="scroll-mt-24 space-y-8">
               {page.type === 'about' && page.sections.map((section: SectionConfig) => {
+                const Icon = sectionIcons[section.id];
                 switch (section.type) {
                   case 'cards':
                     return (
                       <section key={section.id} aria-labelledby={`${section.id}-heading`}>
-                        <h2 id={`${section.id}-heading`} className="text-2xl font-serif font-bold text-primary mb-4">
+                        <h2 id={`${section.id}-heading`} className="mb-4 flex items-center gap-2.5 font-serif text-2xl font-bold text-primary">
+                          {Icon && <Icon aria-hidden="true" className="size-5 shrink-0 text-accent" strokeWidth={1.75} />}
                           {section.title}
                         </h2>
                         <div className="space-y-4">
                           {(section.cards || []).map((card, index) => (
                             <article
                               key={`${card.title}-${index}`}
-                              className="rounded-xl border border-neutral-200 dark:border-[rgba(148,163,184,0.24)] bg-neutral-50 dark:bg-neutral-800 p-5 sm:p-6 shadow-sm"
+                              className="card-bg rounded-xl border border-home-card-border p-5 shadow-sm sm:p-6"
                             >
                               <div className="flex items-start gap-4">
                                 {card.image ? (
@@ -123,7 +131,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                                     <div className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-500">
                                       <ReactMarkdown components={{
                                         a: ({ children, ...props }) => (
-                                          <a {...props} target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline underline-offset-2">{children}</a>
+                                          <a {...props} target="_blank" rel="noopener noreferrer" className="font-medium text-accent underline-offset-4 hover:text-accent-hover hover:underline">{children}</a>
                                         ),
                                       }}>
                                         {card.content}
@@ -159,6 +167,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                       <News
                         key={section.id}
                         items={section.items || []}
+                        icon={Icon}
                         title={section.title}
                         description={section.description}
                         dateColumn={section.date_column}
