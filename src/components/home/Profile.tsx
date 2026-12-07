@@ -36,7 +36,7 @@ interface ProfileProps {
 }
 
 const linkPillClass =
-  'inline-flex items-center gap-1.5 text-[13px] text-body transition-colors duration-150 hover:text-accent focus-visible:outline-accent cursor-pointer';
+  'inline-flex items-center gap-1.5 text-[13px] leading-5 text-body transition-colors duration-150 hover:text-accent focus-visible:outline-accent cursor-pointer';
 const popoverPanelClass =
   'card-bg z-40 w-max max-w-[calc(100vw-2rem)] rounded-md border border-rule px-4 py-3 text-left text-[13px] shadow-md';
 const popoverActionClass =
@@ -155,12 +155,12 @@ export default function Profile({ author, social, features, researchInterests }:
       {/* Contact & Social links */}
       <PopoverGroup className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-rule pt-3.5">
         {social.email && (
-          <Popover>
+          <Popover className="flex items-center">
             <PopoverButton
               aria-label={messages.profile.email}
               className={`${linkPillClass} data-open:text-accent`}
             >
-              <EnvelopeIcon aria-hidden="true" className="size-3.5 text-muted" />
+              <EnvelopeIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted" />
               <span>{messages.profile.email}</span>
             </PopoverButton>
             <PopoverPanel anchor={contactAnchor} className={popoverPanelClass}>
@@ -187,7 +187,7 @@ export default function Profile({ author, social, features, researchInterests }:
             className={linkPillClass}
             aria-label={name}
           >
-            <Icon aria-hidden="true" className="size-3.5 text-muted" />
+            <Icon aria-hidden="true" className="size-3.5 shrink-0 text-muted" />
             <span>{name}</span>
           </a>
         ))}
