@@ -193,11 +193,11 @@ export default function PublicationsList({
                 )}
 
                 <div className="min-w-0 flex-1">
-                  <div className="mb-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[12px] tracking-[0.02em]">
+                  <div className="mb-2 flex flex-col gap-0.5 font-mono text-[12px] tracking-[0.02em] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2.5 sm:gap-y-1">
                     <span className="text-muted">{formatVenue(pub)}</span>
                     {pub.note && (
                       <>
-                        <span className="text-neutral-300" aria-hidden="true">·</span>
+                        <span className="hidden text-neutral-300 sm:inline" aria-hidden="true">·</span>
                         <span className="font-medium text-accent">{pub.note}</span>
                       </>
                     )}
@@ -322,7 +322,7 @@ export default function PublicationsList({
                         className="overflow-hidden mt-4"
                       >
                         <div className="relative rounded-md border border-rule bg-surface/70 p-4">
-                          <pre className="pr-9 font-mono text-[12px] leading-relaxed text-body overflow-x-auto whitespace-pre-wrap break-all">
+                          <pre className="pr-9 font-mono text-[12px] leading-relaxed text-body overflow-x-auto whitespace-pre">
                             {pub.bibtex}
                           </pre>
                           <button

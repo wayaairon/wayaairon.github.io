@@ -66,7 +66,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-6 sm:px-8 pt-10 pb-20 lg:pt-14 lg:pb-28 bg-background min-h-screen">
+    <div className="max-w-5xl mx-auto px-6 sm:px-8 pt-10 pb-20 lg:pt-14 lg:pb-28 bg-background">
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-16">
         <div>
           <Profile
@@ -104,7 +104,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                             >
                               <div className="flex items-start gap-4">
                                 {card.image ? (
-                                  <div className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-white p-1.5 ring-1 ring-black/[0.07] dark:bg-[#F3F1EC] dark:ring-white/10">
+                                  <div className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-white p-1 ring-1 ring-black/[0.07] dark:bg-[#E2DFD7]/90 dark:ring-white/15">
                                     <Image
                                       src={card.image}
                                       alt={`${card.title} logo`}

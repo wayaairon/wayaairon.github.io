@@ -36,7 +36,7 @@ interface ProfileProps {
 }
 
 const linkPillClass =
-  'inline-flex items-center gap-1.5 text-[13px] leading-5 text-body transition-colors duration-150 hover:text-accent focus-visible:outline-accent cursor-pointer';
+  'inline-flex items-center gap-1.5 rounded-sm text-[13px] leading-5 text-body transition-colors duration-150 hover:text-accent focus-visible:outline-accent focus-visible:outline-offset-4 cursor-pointer';
 const popoverPanelClass =
   'card-bg z-40 w-max max-w-[calc(100vw-2rem)] rounded-md border border-rule px-4 py-3 text-left text-[13px] shadow-md';
 const popoverActionClass =
@@ -104,7 +104,7 @@ export default function Profile({ author, social, features, researchInterests }:
     >
       {/* Masthead block: side-by-side on mobile, stacked left-aligned on desktop */}
       <div className="flex items-start gap-5 sm:gap-6 lg:block">
-        <div className="relative aspect-square w-24 sm:w-28 lg:w-[192px] shrink-0 overflow-hidden rounded-md bg-surface ring-1 ring-black/[0.07] dark:ring-white/[0.09] lg:mb-5">
+        <div className="relative aspect-square w-24 sm:w-28 lg:w-[180px] shrink-0 overflow-hidden rounded-md bg-surface ring-1 ring-black/[0.07] dark:ring-white/[0.09] lg:mb-4">
           <Image
             src={author.avatar}
             alt={author.name}

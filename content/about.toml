@@ -4,8 +4,7 @@ title = "About"
 [profile]
 research_interests = [
   { title = "Model Efficiency", description = "Efficient Training, Inference & Quantization" },
-  { title = "World Models", description = "Video Generation, Predictive Representations & Interactive Environments" },
-  { title = "Agentic Learning", description = "Agentic RL, On-Policy Distillation & Multi-Turn Training" }
+  { title = "World Models", description = "Video Generation, Predictive Representations & Interactive Environments" }
 ]
 
 [[sections]]
@@ -36,7 +35,7 @@ date = "Nov 2026–Present"
 [[sections.cards]]
 title = "SenseTime"
 image = "/sensetime-logo.png"
-subtitle = "Research Institute — Model Training and Engineering Efficiency"
+subtitle = "Research Institute · Model Training and Engineering Efficiency"
 content = "Mentored by Jiawei Hong."
 date = "Sep 2026–Present"
 

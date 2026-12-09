@@ -37,12 +37,21 @@ export async function generateMetadata(): Promise<Metadata> {
   const openGraphLocale = runtimeI18n.defaultLocale === 'zh' ? 'zh_CN' : 'en_US';
 
   return {
+    metadataBase: new URL('https://wayaairon.github.io'),
     title: {
       default: config.site.title,
       template: `%s | ${config.site.title}`,
     },
     description: config.site.description,
-    keywords: [config.author.name, 'PhD', 'Research', config.author.institution],
+    keywords: [
+      config.author.name,
+      'Model Efficiency',
+      'World Models',
+      'PhD',
+      'Research',
+      config.author.institution,
+      ...(config.author.subtitle_institution ? [config.author.subtitle_institution] : []),
+    ],
     authors: [{ name: config.author.name }],
     creator: config.author.name,
     publisher: config.author.name,
@@ -51,10 +60,17 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     openGraph: {
       type: 'website',
+      url: 'https://wayaairon.github.io',
       locale: openGraphLocale,
       title: config.site.title,
       description: config.site.description,
       siteName: `${config.author.name}'s Academic Website`,
+      images: [
+        {
+          url: config.author.avatar,
+          alt: config.author.name,
+        },
+      ],
     },
   };
 }
@@ -184,7 +200,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="font-sans antialiased">
+      <body className="flex min-h-screen flex-col font-sans antialiased">
         <ThemeProvider>
           <LocaleProvider config={runtimeI18n}>
             <Navigation
@@ -195,7 +211,7 @@ export default function RootLayout({
               itemsByLocale={navigationByLocale}
               siteTitleByLocale={siteTitleByLocale}
             />
-            <main className="min-h-screen pt-16">
+            <main className="flex-1 pt-16">
               {children}
             </main>
             <Footer

@@ -11,7 +11,11 @@ interface SectionLayoutProps {
 
 export default function SectionLayout({ config, embedded, controls, children }: SectionLayoutProps) {
   return (
-    <div className="grid items-start gap-y-8 border-t border-rule pt-8 lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-x-16">
+    <div
+      className={`grid items-start gap-y-8 lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-x-16 ${
+        embedded ? 'border-t border-rule pt-8' : ''
+      }`}
+    >
       <header className="lg:sticky lg:top-24">
         <h1
           className={`font-serif font-normal tracking-[-0.02em] text-primary ${

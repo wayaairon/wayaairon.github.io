@@ -56,11 +56,11 @@ export default function SelectedPublications({
       <div className="divide-y divide-rule/75">
         {publications.map((pub) => (
           <article key={pub.id} className="py-5 first:pt-0 last:pb-0">
-            <div className="mb-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11.5px] tracking-[0.02em]">
+            <div className="mb-1.5 flex flex-col gap-0.5 font-mono text-[11.5px] tracking-[0.02em] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2.5 sm:gap-y-1">
               <span className="text-muted">{formatVenue(pub)}</span>
               {pub.note && (
                 <>
-                  <span className="text-neutral-300" aria-hidden="true">·</span>
+                  <span className="hidden text-neutral-300 sm:inline" aria-hidden="true">·</span>
                   <span className="font-medium text-accent">{pub.note}</span>
                 </>
               )}
